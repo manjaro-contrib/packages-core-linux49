@@ -12,7 +12,7 @@ _kernelname=-MANJARO
 _basekernel=4.9
 _aufs=20180423
 _bfq=v8r12
-_sub=119
+_sub=120
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -54,9 +54,9 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0004-zen-temp.patch'
 )
 sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
-            '7885bcfb23fbd28161de919ecb227bbf93dd2007e130b0293c78bad6a3d71e82'
+            '243c3ce127d87c70842ef8d44758e80f9ebe56f8b79cb03fb8d9de17c4b00110'
             '8272e9a39e1292a1d35077ce0837ebe0b99bbe97681306109519da692ccc549a'
-            'b1be3281e1df21d29e501201caace8d8e0c6200f4b01761f194538cb42f42aa8'
+            '974726f22339f13147a2af6deb0c0138ea4544074a9974afdca1ddea20a3f77d'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             '5016e07c4afa91866566f6812aa7a4c69537d3abf64076c0307863f45a491e77'
