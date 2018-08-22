@@ -10,9 +10,9 @@ pkgbase=linux49
 pkgname=('linux49' 'linux49-headers')
 _kernelname=-MANJARO
 _basekernel=4.9
-_aufs=20180423
+_aufs=20180730 #last release
 _bfq=v8r12
-_sub=122
+_sub=123
 pkgver=${_basekernel}.${_sub}
 pkgrel=1
 arch=('i686' 'x86_64')
@@ -20,18 +20,18 @@ url="http://www.kernel.org/"
 license=('GPL2')
 makedepends=('xmlto' 'docbook-xsl' 'kmod' 'inetutils' 'bc' 'elfutils')
 options=('!strip')
-source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
+source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
         #"https://www.kernel.org/pub/linux/kernel/v4.x/testing/linux-${_basekernel}-{_rc}.tar.xz"
         #https://github.com/torvalds/linux/archive/v${_basekernel}.tar.gz
         #linux-${_basekernel}-${pkgrel}.tar.gz::https://github.com/torvalds/linux/archive/${_git}.tar.gz
-        #"http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
-        https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-${pkgver}.tar.gz
+        "http://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
+        #https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/snapshot/linux-${pkgver}.tar.gz
         # the main kernel config files
         'config' 'config.x86_64' 'config.aufs'
         # standard config files for mkinitcpio ramdisk
         "${pkgbase}.preset"
         "${pkgbase}.hook"
-        "aufs4.9.9+-${_aufs}.patch.bz2"
+        "aufs4.9.94+-${_aufs}.patch.bz2"
         'aufs4-base.patch'
         'aufs4-kbuild.patch'
         'aufs4-loopback.patch'
@@ -54,20 +54,21 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.
         '0003-zen-temp.patch'
         '0004-zen-temp.patch'
 )
-sha256sums=('deee6296e7247edb815269d56148018aa402c7ff06a7c7b2bc792ce55167cf7b'
+sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
+            '3ccbfe1fc16be4d5b18c765c09d561ada591a5c20e16c621f68c8442a8fd3f96'
             '8272e9a39e1292a1d35077ce0837ebe0b99bbe97681306109519da692ccc549a'
             '974726f22339f13147a2af6deb0c0138ea4544074a9974afdca1ddea20a3f77d'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             '5016e07c4afa91866566f6812aa7a4c69537d3abf64076c0307863f45a491e77'
-            '53a29eaff4109ad12b63c325dd5c957c1014ce22498d5c887fc99a2810917db0'
-            '3793037bd7581309798fc40e796e1f6eb469f7216d81b6df26516cd46dcaa5dc'
-            '320c1aebf1d9ab53011b00655764b8dc2d036382aeec3083bcbfaec77bdc7c95'
+            '705e05825901b86628a0c3e89753c9c5e0fab87c209146cbdb9d1794ecd238db'
+            'a3748a4dfefcb170368880d5fe8fbed38ff0de49ba47a9596660b49f557c197e'
+            'ab2ad075fea3722442f00789584fad14ec74e25afa485d9f93f456d7c686e6ae'
             'c9ea8b99202e702f1d80394f6c5716eb78988f5663e714023e1f1d6ac01355da'
-            '10e684804c611e136c2fa18b2e34c95e8f29d6ec2cd217a65379d764a40f7f2b'
-            'd9eb380b696fb5b454fa4ec081d60dd3ba69808f02d38954db468009ef0e2d62'
-            'db7a22592a3d192dd84c84c20f361972bccfd84de346d8d7684488d118eade83'
-            'e13bf072112864338cf610c8d694b8d82ae08844851b80d6d3f1cb61e112290e'
+            'd6c4c701d11a3777cded5eef98fcb82abb9d0f29a8b110cc1272e33d6400dfc6'
+            '40431c239300dc4fff78a4461d201ac154732c1276248895c67adcd86c14d165'
+            '6afcfbf6d238df6cd8bddf726ce243f1c1d26853a035f7802b4b89753a800efa'
+            '9d701ce7a04bbd0b162b863d63cab8531d9e7b9cd7766d723c920fe8aa72798d'
             '1ff51208068a4ff836bb8cf90ede45f8d4e07ffb2e069cddae98a3f19a52807e'
             '44e7e15c95af9676f715569e72688fd64304a70d2854b0f804c156d4961c72c0'
             'c317b35c5661b96445b05ea7a1a7564c10650f94fb273a2cbf6d21eaa41e7a06'
@@ -82,11 +83,11 @@ sha256sums=('deee6296e7247edb815269d56148018aa402c7ff06a7c7b2bc792ce55167cf7b'
 
 prepare() {
 #  mv "${srcdir}/linux-${_git}" "${srcdir}/linux-${_basekernel}"
-  mv "${srcdir}/linux-${pkgver}" "${srcdir}/linux-${_basekernel}"
+#  mv "${srcdir}/linux-${pkgver}" "${srcdir}/linux-${_basekernel}"
   cd "${srcdir}/linux-${_basekernel}"
 
   # add upstream patch
-  #patch -p1 -i "${srcdir}/patch-${pkgver}"
+  patch -p1 -i "${srcdir}/patch-${pkgver}"
 
   # add latest fixes from stable queue, if needed
   # http://git.kernel.org/?p=linux/kernel/git/stable/stable-queue.git
@@ -111,7 +112,7 @@ prepare() {
   patch -p1 -i "${srcdir}/0004-HID-multitouch-enable-Surface-3-Type-Cover-Pro-to-report-multitouch-data.patch"
 
   # add aufs4 support
-  patch -Np1 -i "${srcdir}/aufs4.9.9+-${_aufs}.patch"
+  patch -Np1 -i "${srcdir}/aufs4.9.94+-${_aufs}.patch"
   patch -Np1 -i "${srcdir}/aufs4-base.patch"
   patch -Np1 -i "${srcdir}/aufs4-kbuild.patch"
   patch -Np1 -i "${srcdir}/aufs4-loopback.patch"
