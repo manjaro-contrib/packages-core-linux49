@@ -1,3 +1,4 @@
 *.xz
 *.log
 *.pkg
+src/*
