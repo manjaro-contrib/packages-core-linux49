@@ -50,7 +50,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0004-zen-temp.patch'
 )
 sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
-            '85287ceabd2f3d20037f97f4874a73e0e0d033d3bf33d7649c04ba017b701685'
+            '09c05e2fa1c2ec92185462bac4aee5cd6816756530e855039572ad7b6dd81a74'
             'a1a2ec23ed53569c4fefc9d9e477b81ecaba003ee8dd286669eefc88c6bae869'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '705e05825901b86628a0c3e89753c9c5e0fab87c209146cbdb9d1794ecd238db'
