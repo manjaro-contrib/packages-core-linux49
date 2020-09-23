@@ -1,4 +1,5 @@
 # Maintainer: Philip Müller <philm[at]manjaro[dot]org>
+# Maintainer: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 # Maintainer: Helmut Stult <helmut[at]manjaro[dot]org>
 
 # Arch credits:
@@ -14,7 +15,7 @@ _kernelname=-MANJARO
 _basekernel=4.9
 _aufs=20180730 #last release
 _bfq=v8r12
-pkgver=4.9.236
+pkgver=4.9.237
 pkgrel=1
 arch=('x86_64')
 url="http://www.kernel.org/"
@@ -38,20 +39,23 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         # ARCH Patches
         'change-default-console-loglevel.patch'
         # MANJARO Patches
-        '0001-HID-microsoft-Add-Surface-4-type-cover-pro-4-not-JP-versions.patch'
-        '0002-HID-multitouch-enable-the-Surface-4-Type-Cover-Pro-JP-to-report-multitouch-data.patch'
-        '0003-HID-multitouch-enable-Surface-4-Type-Cover-Pro-non-JP-to-report-multitouch-data.patch'
-        '0004-HID-multitouch-enable-Surface-3-Type-Cover-Pro-to-report-multitouch-data.patch'
+        '1201-HID-microsoft-Add-Surface-4-type-cover-pro-4-not-JP-versions.patch'
+        '1202-HID-multitouch-enable-the-Surface-4-Type-Cover-Pro-JP-to-report-multitouch-data.patch'
+        '1203-HID-multitouch-enable-Surface-4-Type-Cover-Pro-non-JP-to-report-multitouch-data.patch'
+        '1204-HID-multitouch-enable-Surface-3-Type-Cover-Pro-to-report-multitouch-data.patch'
         '0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch'
         # Zen temperature
-        '0001-zen-temp.patch'
-        '0002-zen-temp.patch'
-        '0003-zen-temp.patch'
-        '0004-zen-temp.patch'
+        '1101-zen-temp.patch'
+        '1102-zen-temp.patch'
+        '1103-zen-temp.patch'
+        '1104-zen-temp.patch'
+        # Bootsplash
+        '0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch'
+        '0402-revert-fbcon-remove-soft-scrollback-code.patch'
 )
 sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
-            'ac0abc7a2c88e30dc7b73ca394881842383f556c876a65d624c90924914c131c'
-            'a1a2ec23ed53569c4fefc9d9e477b81ecaba003ee8dd286669eefc88c6bae869'
+            'ea6198aeb57b0b314f033c5db46d4d1d0f21efd26e0c9fd881830ac632a02c35'
+            '47cb00f79b90803fbafac2b2dde086c6739a25834cfae93612a4fbfbda96bd17'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '705e05825901b86628a0c3e89753c9c5e0fab87c209146cbdb9d1794ecd238db'
             'a3748a4dfefcb170368880d5fe8fbed38ff0de49ba47a9596660b49f557c197e'
@@ -71,7 +75,9 @@ sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
             '4d55d497f1c3ebc7afa82909c3fc63a37855d1753b4cd7dfdbaac21d91fe6968'
             'ee46e4c25b58d1dbd7db963382cf37aeae83dd0b4c13a59bdd11153dc324d8e8'
             'cd463af7193bcf864c42e95d804976a627ac11132886f25e04dfc2471c28bf6c'
-            '70cee696fb4204ac7f787cef0742c50637e8bb7f68e2c7bca01aeefff32affc8')
+            '70cee696fb4204ac7f787cef0742c50637e8bb7f68e2c7bca01aeefff32affc8'
+            '97493768446fcadca3ce685fea1cbcf9b0a2cb20a29328a43ecaea39807c50f6'
+            '0ce7e72f8a1562d2aa65738aedb5579e8c920a90737cd344cee3d87431d7bfe5')
 
 prepare() {
   cd "${srcdir}/linux-${_basekernel}"
@@ -90,16 +96,16 @@ prepare() {
   patch -p1 -i "${srcdir}/change-default-console-loglevel.patch"
 
   msg "add support for temperature sensors on Family 17h (Ryzen) processors"
-  patch -Np1 -i "${srcdir}/0001-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/0002-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/0003-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/0004-zen-temp.patch"
+  patch -Np1 -i "${srcdir}/1101-zen-temp.patch"
+  patch -Np1 -i "${srcdir}/1102-zen-temp.patch"
+  patch -Np1 -i "${srcdir}/1103-zen-temp.patch"
+  patch -Np1 -i "${srcdir}/1104-zen-temp.patch"
 
   msg "extend Microsoft Surface support"
-  patch -p1 -i "${srcdir}/0001-HID-microsoft-Add-Surface-4-type-cover-pro-4-not-JP-versions.patch"
-  patch -p1 -i "${srcdir}/0002-HID-multitouch-enable-the-Surface-4-Type-Cover-Pro-JP-to-report-multitouch-data.patch"
-  patch -p1 -i "${srcdir}/0003-HID-multitouch-enable-Surface-4-Type-Cover-Pro-non-JP-to-report-multitouch-data.patch"
-  patch -p1 -i "${srcdir}/0004-HID-multitouch-enable-Surface-3-Type-Cover-Pro-to-report-multitouch-data.patch"
+  patch -p1 -i "${srcdir}/1201-HID-microsoft-Add-Surface-4-type-cover-pro-4-not-JP-versions.patch"
+  patch -p1 -i "${srcdir}/1202-HID-multitouch-enable-the-Surface-4-Type-Cover-Pro-JP-to-report-multitouch-data.patch"
+  patch -p1 -i "${srcdir}/1203-HID-multitouch-enable-Surface-4-Type-Cover-Pro-non-JP-to-report-multitouch-data.patch"
+  patch -p1 -i "${srcdir}/1204-HID-multitouch-enable-Surface-3-Type-Cover-Pro-to-report-multitouch-data.patch"
 
   msg "add aufs4 support"
   patch -Np1 -i "${srcdir}/aufs4.9.94+-${_aufs}.patch"
@@ -122,8 +128,12 @@ prepare() {
   sed -i -e "s/SUBLEVEL = 0/SUBLEVEL = $(echo ${pkgver} | cut -d. -f3)/g" "${srcdir}/0001-BFQ-${_bfq}.patch"
   patch -Np1 -i "${srcdir}/0001-BFQ-${_bfq}.patch"
 
-  cat "${srcdir}/config" > ./.config
+  msg "add bootsplash"
+  patch -Np1 -i "${srcdir}/0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch"
+  patch -Np1 -i "${srcdir}/0402-revert-fbcon-remove-soft-scrollback-code.patch"
 
+  msg2 "add config.aufs to config"
+  cat "${srcdir}/config" > ./.config
   cat "${srcdir}/config.aufs" >> ./.config
 
   if [ "${_kernelname}" != "" ]; then
@@ -134,7 +144,8 @@ prepare() {
   msg "set extraversion to pkgrel"
   sed -ri "s|^(EXTRAVERSION =).*|\1 -${pkgrel}|" Makefile
 
-  msg "don't run depmod on 'make install'" # We'll do this ourselves in packaging
+  msg "don't run depmod on 'make install'"
+  # We'll do this ourselves in packaging
   sed -i '2iexit 0' scripts/depmod.sh
 
   # normally not needed
