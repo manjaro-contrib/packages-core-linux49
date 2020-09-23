@@ -76,8 +76,8 @@ sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
             'ee46e4c25b58d1dbd7db963382cf37aeae83dd0b4c13a59bdd11153dc324d8e8'
             'cd463af7193bcf864c42e95d804976a627ac11132886f25e04dfc2471c28bf6c'
             '70cee696fb4204ac7f787cef0742c50637e8bb7f68e2c7bca01aeefff32affc8'
-            '97493768446fcadca3ce685fea1cbcf9b0a2cb20a29328a43ecaea39807c50f6'
-            '0ce7e72f8a1562d2aa65738aedb5579e8c920a90737cd344cee3d87431d7bfe5')
+            '4777f3fbbd0d5be8ee3cd922a409ce7a343560908e17d235016219598b19be7d'
+            '00221f08f4d39bed6046731309bdbc1d48b5c2dfdc562f14629efd7c201ac16f')
 
 prepare() {
   cd "${srcdir}/linux-${_basekernel}"
