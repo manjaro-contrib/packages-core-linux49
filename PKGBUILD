@@ -15,7 +15,7 @@ _kernelname=-MANJARO
 _basekernel=4.9
 _aufs=20180730 #last release
 _bfq=v8r12
-pkgver=4.9.254
+pkgver=4.9.255
 pkgrel=1
 arch=('x86_64')
 url="http://www.kernel.org/"
@@ -54,7 +54,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0402-revert-fbcon-remove-soft-scrollback-code.patch'
 )
 sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
-            'ab542ef93c8bd90ebffab9f7180fa0ca48a6f861343ae455d805f2da7ef28823'
+            'f112aa56795bbf39a1fb6317a0d27c68d06f6fa0e18e9c08cee32ac5df34ceab'
             'fde0b2900c1d4abca43497982c6570dfef67d1dc358b8888e62b9f75cfdc2dd4'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '705e05825901b86628a0c3e89753c9c5e0fab87c209146cbdb9d1794ecd238db'
