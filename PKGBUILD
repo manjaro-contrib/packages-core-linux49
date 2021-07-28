@@ -1,5 +1,4 @@
 # Maintainer: Philip Müller <philm[at]manjaro[dot]org>
-# Maintainer: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 # Maintainer: Helmut Stult <helmut[at]manjaro[dot]org>
 
 # Arch credits:
@@ -15,7 +14,7 @@ _kernelname=-MANJARO
 _basekernel=4.9
 _aufs=20180730 #last release
 _bfq=v8r12
-pkgver=4.9.276
+pkgver=4.9.277
 pkgrel=1
 arch=('x86_64')
 url="https://www.kernel.org/"
@@ -65,7 +64,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
         '0402-revert-fbcon-remove-soft-scrollback-code.patch'
 )
 sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
-            '38275751b8a90cd5a0843afd5828ebeb1582512f89b43c011cfa2fb0b4ddea80'
+            'c8b08fdb207e6f84270e7244469c6f66152ddc6b2871a32c80c587fc262426f2'
             '0ebe9d37a7642aa6c23a29f782180dc5623515f5aec244cefeada3ef97c9ab32'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '705e05825901b86628a0c3e89753c9c5e0fab87c209146cbdb9d1794ecd238db'
@@ -91,54 +90,54 @@ sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
             '00221f08f4d39bed6046731309bdbc1d48b5c2dfdc562f14629efd7c201ac16f')
 
 prepare() {
-  cd "${srcdir}/linux-${_basekernel}"
+  cd "linux-${_basekernel}"
 
   msg "add upstream patch"
-  patch -p1 -i "${srcdir}/patch-${pkgver}"
+  patch -p1 -i "../patch-${pkgver}"
 
 
   msg "set DEFAULT_CONSOLE_LOGLEVEL to 4" # (same value as the 'quiet' kernel param)
   # remove this when a Kconfig knob is made available by upstream
   # (relevant patch sent upstream: https://lkml.org/lkml/2011/7/26/227)
-  patch -p1 -i "${srcdir}/change-default-console-loglevel.patch"
+  patch -p1 -i "../change-default-console-loglevel.patch"
 
   msg "add support for temperature sensors on Family 17h (Ryzen) processors"
-  patch -Np1 -i "${srcdir}/1101-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/1102-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/1103-zen-temp.patch"
-  patch -Np1 -i "${srcdir}/1104-zen-temp.patch"
+  patch -Np1 -i "../1101-zen-temp.patch"
+  patch -Np1 -i "../1102-zen-temp.patch"
+  patch -Np1 -i "../1103-zen-temp.patch"
+  patch -Np1 -i "../1104-zen-temp.patch"
 
   msg "extend Microsoft Surface support"
-  patch -p1 -i "${srcdir}/1201-HID-microsoft-Add-Surface-4-type-cover-pro-4-not-JP-versions.patch"
-  patch -p1 -i "${srcdir}/1202-HID-multitouch-enable-the-Surface-4-Type-Cover-Pro-JP-to-report-multitouch-data.patch"
-  patch -p1 -i "${srcdir}/1203-HID-multitouch-enable-Surface-4-Type-Cover-Pro-non-JP-to-report-multitouch-data.patch"
-  patch -p1 -i "${srcdir}/1204-HID-multitouch-enable-Surface-3-Type-Cover-Pro-to-report-multitouch-data.patch"
+  patch -p1 -i "../1201-HID-microsoft-Add-Surface-4-type-cover-pro-4-not-JP-versions.patch"
+  patch -p1 -i "../1202-HID-multitouch-enable-the-Surface-4-Type-Cover-Pro-JP-to-report-multitouch-data.patch"
+  patch -p1 -i "../1203-HID-multitouch-enable-Surface-4-Type-Cover-Pro-non-JP-to-report-multitouch-data.patch"
+  patch -p1 -i "../1204-HID-multitouch-enable-Surface-3-Type-Cover-Pro-to-report-multitouch-data.patch"
 
   msg "add aufs4 support"
-  patch -Np1 -i "${srcdir}/aufs4.9.94+-${_aufs}.patch"
-  patch -Np1 -i "${srcdir}/aufs4-base.patch"
-  patch -Np1 -i "${srcdir}/aufs4-kbuild.patch"
-  patch -Np1 -i "${srcdir}/aufs4-loopback.patch"
-  patch -Np1 -i "${srcdir}/aufs4-mmap.patch"
-  patch -Np1 -i "${srcdir}/aufs4-standalone.patch"
-  patch -Np1 -i "${srcdir}/tmpfs-idr.patch"
-  patch -Np1 -i "${srcdir}/vfs-ino.patch"
+  patch -Np1 -i "../aufs4.9.94+-${_aufs}.patch"
+  patch -Np1 -i "../aufs4-base.patch"
+  patch -Np1 -i "../aufs4-kbuild.patch"
+  patch -Np1 -i "../aufs4-loopback.patch"
+  patch -Np1 -i "../aufs4-mmap.patch"
+  patch -Np1 -i "../aufs4-standalone.patch"
+  patch -Np1 -i "../tmpfs-idr.patch"
+  patch -Np1 -i "../vfs-ino.patch"
 
   msg "BTUSB_ATH30 patch" # https://bugzilla.kernel.org/show_bug.cgi?id=199271
   patch -Np1 -i ../0002-Bluetooth-btusb-Apply-QCQ_ROME-setup-for-BTUSB_ATH30.patch
 
   msg "add BFQ scheduler"
-  sed -i -e "s/SUBLEVEL = 0/SUBLEVEL = $(echo ${pkgver} | cut -d. -f3)/g" "${srcdir}/0001-BFQ-${_bfq}.patch"
-  patch -Np1 -i "${srcdir}/0001-BFQ-${_bfq}.patch"
+  sed -i -e "s/SUBLEVEL = 0/SUBLEVEL = $(echo ${pkgver} | cut -d. -f3)/g" "../0001-BFQ-${_bfq}.patch"
+  patch -Np1 -i "../0001-BFQ-${_bfq}.patch"
 
   msg "add bootsplash"
-  patch -Np1 -i "${srcdir}/0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch"
-  patch -Np1 -i "${srcdir}/0402-revert-fbcon-remove-soft-scrollback-code.patch"
+  patch -Np1 -i "../0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch"
+  patch -Np1 -i "../0402-revert-fbcon-remove-soft-scrollback-code.patch"
 
   msg2 "add config.aufs to config"
-  cat "${srcdir}/config" > ./.config
+  cat "../config" > ./.config
 
-  cat "${srcdir}/config.aufs" >> ./.config
+  cat "../config.aufs" >> ./.config
 
   if [ "${_kernelname}" != "" ]; then
     sed -i "s|CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=\"${_kernelname}\"|g" ./.config
@@ -171,7 +170,7 @@ prepare() {
 }
 
 build() {
-  cd "${srcdir}/linux-${_basekernel}"
+  cd "linux-${_basekernel}"
 
   msg "build"
   make ${MAKEFLAGS} LOCALVERSION= bzImage modules
@@ -183,7 +182,7 @@ package_linux49() {
   optdepends=('crda: to set the correct wireless channels of your country')
   provides=("linux=${pkgver}")
 
-  cd "${srcdir}/linux-${_basekernel}"
+  cd "linux-${_basekernel}"
 
   # get kernel version
   _kernver="$(make LOCALVERSION= kernelrelease)"
@@ -229,7 +228,7 @@ package_linux49-headers() {
 
   install -dm755 "${pkgdir}/usr/lib/modules/${_kernver}"
 
-  cd "${srcdir}/linux-${_basekernel}"
+  cd "linux-${_basekernel}"
   install -D -m644 Makefile \
     "${pkgdir}/usr/lib/modules/${_kernver}/build/Makefile"
   install -D -m644 kernel/Makefile \
