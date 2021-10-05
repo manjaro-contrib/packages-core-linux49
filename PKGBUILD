@@ -250,15 +250,9 @@ package_linux49-headers() {
   # copy files necessary for later builds, like nvidia and vmware
   cp Module.symvers "${pkgdir}/usr/lib/modules/${_kernver}/build"
   cp -a scripts "${pkgdir}/usr/lib/modules/${_kernver}/build"
-
-  # fix permissions on scripts dir
-  chmod og-w -R "${pkgdir}/usr/lib/modules/${_kernver}/build/scripts"
   mkdir -p "${pkgdir}/usr/lib/modules/${_kernver}/build/.tmp_versions"
-
   mkdir -p "${pkgdir}/usr/lib/modules/${_kernver}/build/arch/x86/kernel"
-
   cp arch/x86/Makefile "${pkgdir}/usr/lib/modules/${_kernver}/build/arch/x86/"
-
   cp arch/x86/kernel/asm-offsets.s "${pkgdir}/usr/lib/modules/${_kernver}/build/arch/x86/kernel/"
 
   # add docbook makefile
