@@ -32,7 +32,7 @@ options=('!strip')
 source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.xz"
         "https://www.kernel.org/pub/linux/kernel/v4.x/patch-${pkgver}.xz"
         # the main kernel config files
-        'config' 'config.aufs'
+        'config'
         # AUFS Patches
         "aufs4.9.94+-${_aufs}.patch.bz2"
         'aufs4-base.patch'
@@ -61,8 +61,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
 )
 sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
             '747149fc6b817987b9db36fb02f738d8a0e0358f95f62ba6cdab0acba2a862b4'
-            '0ebe9d37a7642aa6c23a29f782180dc5623515f5aec244cefeada3ef97c9ab32'
-            'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
+            '785e074d3d51161a8c1486d69c11d5cd1b7676581bc63a21b6e30700187e043f'
             '705e05825901b86628a0c3e89753c9c5e0fab87c209146cbdb9d1794ecd238db'
             'a3748a4dfefcb170368880d5fe8fbed38ff0de49ba47a9596660b49f557c197e'
             'ab2ad075fea3722442f00789584fad14ec74e25afa485d9f93f456d7c686e6ae'
@@ -126,10 +125,7 @@ prepare() {
   patch -Np1 -i "../0401-revert-fbcon-remove-now-unusued-softback_lines-cursor-argument.patch"
   patch -Np1 -i "../0402-revert-fbcon-remove-soft-scrollback-code.patch"
 
-  msg2 "add config.aufs to config"
   cat "../config" > ./.config
-
-  cat "../config.aufs" >> ./.config
 
   if [ "${_kernelname}" != "" ]; then
     sed -i "s|CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=\"${_kernelname}\"|g" ./.config
