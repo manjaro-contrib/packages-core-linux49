@@ -12,7 +12,7 @@ _basekernel=4.9
 _aufs=20180730 #last release
 _bfq=v8r12
 pkgver=4.9.312
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://www.kernel.org/"
 license=('GPL2')
@@ -61,7 +61,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v4.x/linux-${_basekernel}.tar.x
 )
 sha256sums=('029098dcffab74875e086ae970e3828456838da6e0ba22ce3f64ef764f3d7f1a'
             '3eb7c02da5e70ae1e3f91728b293d86a79e01fc06eec33b25d0bd572f33c80c5'
-            '785e074d3d51161a8c1486d69c11d5cd1b7676581bc63a21b6e30700187e043f'
+            'e2c11bbe391d5373aa6e588324f6eaa772c4cd1a112cc4258c2b98c33974f718'
             '705e05825901b86628a0c3e89753c9c5e0fab87c209146cbdb9d1794ecd238db'
             'a3748a4dfefcb170368880d5fe8fbed38ff0de49ba47a9596660b49f557c197e'
             'ab2ad075fea3722442f00789584fad14ec74e25afa485d9f93f456d7c686e6ae'
